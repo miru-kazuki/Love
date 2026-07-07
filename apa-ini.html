@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Love You • Heart Animation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Inter:wght@400;500&amp;display=swap');
+        
+        :root {
+            --rose: #f43f5e;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .elegant-text {
+            font-family: 'Playfair Display', Georgia, serif;
+            letter-spacing: 0.08em;
+        }
+
+        .heart-glow {
+            filter: drop-shadow(0 0 25px rgb(244 63 94 / 0.45));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { 
+                transform: scale(1); 
+            }
+            50% { 
+                transform: scale(1.12); 
+            }
+        }
+
+        .animate-heartbeat {
+            animation: heartbeat 1.4s infinite ease-in-out;
+            transform-origin: center;
+        }
+
+        .letter {
+            display: inline-block;
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            will-change: transform, opacity;
+        }
+
+        .love-text {
+            text-shadow: 0 4px 20px rgb(0 0 0 / 0.3);
+        }
+
+        .section-bg {
+            background: radial-gradient(circle at center, #1a1425 0%, #0f0a1a 100%);
+        }
+
+        .heart-container {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .heart-container:hover {
+            transform: scale(1.03);
+        }
+
+        .subtle-grid {
+            background-image: 
+                linear-gradient(rgba(244, 63, 94, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(244, 63, 94, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+    </style>
+</head>
+<body class="section-bg min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Subtle background decoration -->
+    <div class="absolute inset-0 subtle-grid opacity-40"></div>
+    
+    <div class="relative z-10 flex flex-col items-center justify-center px-6 text-center max-w-2xl">
+        
+        <!-- Heart Animation Container -->
+        <div id="heart-container" 
+             class="heart-container relative cursor-pointer mb-8 group"
+             onclick="replayAnimation()">
+            
+            <svg id="heart-svg" 
+                 width="280" 
+                 height="280" 
+                 viewBox="0 0 24 24" 
+                 fill="none" 
+                 xmlns="http://www.w3.org/2000/svg"
+                 class="drop-shadow-2xl transition-all duration-500 heart-glow">
+                
+                <!-- Heart Path -->
+                <path id="heart-path"
+                      d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                      fill="none" 
+                      stroke="#fda4af" 
+                      stroke-width="1.8" 
+                      stroke-linejoin="round" 
+                      stroke-linecap="round"/>
+            </svg>
+            
+            <!-- Subtle inner glow ring -->
+            <div class="absolute inset-0 rounded-full bg-rose-500/5 blur-3xl scale-[0.85] group-hover:scale-[0.9] transition-transform duration-700"></div>
+        </div>
+
+        <!-- Love Text Container -->
+        <div id="love-text" 
+             class="love-text flex justify-center items-baseline gap-x-[0.55em] flex-nowrap min-h-[90px]">
+            <!-- Letters populated by JavaScript -->
+        </div>
+        
+        <!-- Replay hint -->
+        <div id="replay-hint" 
+             class="mt-8 flex items-center gap-x-2 text-rose-400/60 text-sm tracking-widest opacity-0 transition-all duration-500 cursor-pointer hover:text-rose-400"
+             onclick="replayAnimation()">
+            <i class="fa-solid fa-redo text-xs"></i>
+            <span class="font-medium">Kita baikan lagi ya sayang?</span>
+        </div>
+        
+    </div>
+
+    <script>
+        // Tailwind Script
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent-rose', '#f43f5e');
+        }
+
+        // Main Animation Controller
+        let animationCompleted = false;
+        let pathLength = 0;
+
+        function initHeartAnimation() {
+            const path = document.getElementById('heart-path');
+            const svg = document.getElementById('heart-svg');
+            
+            // Calculate path length
+            pathLength = path.getTotalLength();
+            
+            // Initial state - hidden stroke
+            path.style.strokeDasharray = pathLength;
+            path.style.strokeDashoffset = pathLength;
+            path.style.fill = 'none';
+            path.style.stroke = '#fda4af';
+            path.style.strokeWidth = '1.8';
+            
+            // Start animation after short elegant delay
+            setTimeout(() => {
+                animateHeartDrawing(path, svg);
+            }, 900);
+        }
+
+        function animateHeartDrawing(path, svg) {
+            // Reset for clean animation
+            path.style.transition = 'none';
+            path.style.strokeDashoffset = pathLength;
+            
+            // Force reflow
+            void path.offsetWidth;
+            
+            // Smooth elegant drawing animation (slow & graceful)
+            path.style.transition = 'stroke-dashoffset 4.2s cubic-bezier(0.65, 0, 0.35, 1)';
+            path.style.strokeDashoffset = '0';
+            
+            // When stroke animation finishes
+            path.addEventListener('transitionend', function handler(e) {
+                if (e.propertyName !== 'stroke-dashoffset') return;
+                path.removeEventListener('transitionend', handler);
+                
+                // Fill the heart beautifully
+                path.style.transition = 'fill 1.2s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.6s ease';
+                path.style.fill = '#f43f5e';
+                path.style.stroke = '#e11d48';
+                path.style.strokeWidth = '1.2';
+                
+                // Add beautiful glow
+                svg.style.filter = 'drop-shadow(0 0 30px rgb(244 63 94 / 0.5)) drop-shadow(0 10px 20px rgb(0 0 0 / 0.3))';
+                
+                // Start gentle heartbeat
+                setTimeout(() => {
+                    svg.classList.add('animate-heartbeat');
+                    animationCompleted = true;
+                    
+                    // Show the text animation
+                    showLoveText();
+                    
+                    // Show replay hint
+                    setTimeout(() => {
+                        const hint = document.getElementById('replay-hint');
+                        hint.style.opacity = '1';
+                    }, 1800);
+                }, 600);
+            }, { once: true });
+        }
+
+        function showLoveText() {
+            const container = document.getElementById('love-text');
+            container.innerHTML = '';
+            container.style.opacity = '1';
+            
+            const phrase = "I Love You";
+            const letters = phrase.split('');
+            
+            letters.forEach((char, index) => {
+                const span = document.createElement('span');
+                span.className = `letter elegant-text text-white text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-[0.05em]`;
+                
+                // Handle spaces elegantly
+                if (char === ' ') {
+                    span.innerHTML = '&nbsp;';
+                } else {
+                    span.textContent = char;
+                }
+                
+                // Initial hidden state with entrance offset
+                span.style.opacity = '0';
+                span.style.transform = 'translateY(45px) scale(0.7)';
+                
+                container.appendChild(span);
+                
+                // Staggered beautiful entrance
+                const delay = 95 * index + 180;
+                
+                setTimeout(() => {
+                    span.style.transition = 'all 0.85s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                    span.style.opacity = '1';
+                    span.style.transform = 'translateY(0) scale(1)';
+                    
+                    // Special effect on "Love"
+                    if (index >= 2 && index <= 5) {
+                        span.style.color = '#fda4af';
+                        setTimeout(() => {
+                            if (span && span.parentNode) span.style.color = '#ffffff';
+                        }, 1400);
+                    }
+                }, delay);
+            });
+        }
+
+        function replayAnimation() {
+            if (!animationCompleted) return;
+            
+            const path = document.getElementById('heart-path');
+            const svg = document.getElementById('heart-svg');
+            const container = document.getElementById('love-text');
+            const hint = document.getElementById('replay-hint');
+            
+            // Reset everything
+            svg.classList.remove('animate-heartbeat');
+            svg.style.filter = 'drop-shadow(0 0 25px rgb(244 63 94 / 0.45))';
+            
+            path.style.transition = 'none';
+            path.style.fill = 'none';
+            path.style.stroke = '#fda4af';
+            path.style.strokeWidth = '1.8';
+            path.style.strokeDasharray = pathLength;
+            path.style.strokeDashoffset = pathLength;
+            
+            container.style.transition = 'none';
+            container.style.opacity = '0';
+            container.innerHTML = '';
+            
+            hint.style.transition = 'none';
+            hint.style.opacity = '0';
+            
+            // Force reflow
+            void path.offsetWidth;
+            void container.offsetWidth;
+            
+            // Restart heart drawing
+            setTimeout(() => {
+                container.style.transition = 'opacity 0.4s ease';
+                hint.style.transition = 'all 0.5s ease';
+                
+                animateHeartDrawing(path, svg);
+            }, 120);
+        }
+
+        // Initialize everything
+        function initialize() {
+            initializeTailwind();
+            
+            // Start the magic
+            initHeartAnimation();
+            
+            // Keyboard support (press R to replay)
+            document.addEventListener('keydown', function(e) {
+                if (e.key.toLowerCase() === 'r' && animationCompleted) {
+                    replayAnimation();
+                }
+            });
+            
+            // Touch feedback on mobile
+            const heartContainer = document.getElementById('heart-container');
+            heartContainer.addEventListener('touchstart', function() {
+                if (animationCompleted) {
+                    heartContainer.style.transform = 'scale(0.96)';
+                }
+            });
+            
+            heartContainer.addEventListener('touchend', function() {
+                heartContainer.style.transform = 'scale(1)';
+            });
+        }
+
+        // Boot the experience
+        window.onload = initialize;
+    </script>
+</body>
+</html>
