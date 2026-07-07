@@ -24,6 +24,46 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // ===== MOBILE NAVIGATION TOGGLE =====
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinksContainer = document.querySelector('.nav-links');
+  
+  if (navToggle && navLinksContainer) {
+    navToggle.addEventListener('click', () => {
+      navLinksContainer.classList.toggle('active');
+      
+      // Toggle icon between hamburger and close (X)
+      if (navLinksContainer.classList.contains('active')) {
+        navToggle.innerHTML = '✕';
+        navToggle.setAttribute('aria-label', 'Close navigation menu');
+      } else {
+        navToggle.innerHTML = '☰';
+        navToggle.setAttribute('aria-label', 'Toggle navigation menu');
+      }
+    });
+    
+    // Close mobile menu when clicking any nav link (improves UX)
+    const mobileNavLinks = navLinksContainer.querySelectorAll('a');
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinksContainer.classList.remove('active');
+        navToggle.innerHTML = '☰';
+        navToggle.setAttribute('aria-label', 'Toggle navigation menu');
+      });
+    });
+    
+    // Close menu if user clicks outside (optional nice touch)
+    document.addEventListener('click', (e) => {
+      if (!navToggle.contains(e.target) && !navLinksContainer.contains(e.target)) {
+        if (navLinksContainer.classList.contains('active')) {
+          navLinksContainer.classList.remove('active');
+          navToggle.innerHTML = '☰';
+          navToggle.setAttribute('aria-label', 'Toggle navigation menu');
+        }
+      }
+    });
+  }
+
   // ===== HERO PARALLAX ON MOUSE MOVE (2D Depth Effect) =====
   const hero = document.querySelector('.hero');
   const heroContent = document.querySelector('.hero-content');
@@ -293,14 +333,13 @@ document.addEventListener('DOMContentLoaded', () => {
     msgModal.innerHTML = `
       <div class="modal-content" style="max-width: 420px; text-align: center; background: #0B2A5B; padding: 2.5rem; border-radius: 20px; border: 2px solid #D4AF37;">
         <div style="font-size: 3rem; margin-bottom: 1rem;">✧</div>
-        <h3 style="font-family: 'Cinzel', serif; color: #D4AF37; margin-bottom: 1rem;">Welcome, Trailblazer!</h3>
+        <h3 style="font-family: 'Cinzel', serif; color: #D4AF37; margin-bottom: 1rem;">Welcome, Asya!</h3>
         <p style="color: #F0F4F8; line-height: 1.7; margin-bottom: 1.5rem;">
-          The stars have aligned. Phainon awaits your story in the endless cosmos of Amphoreus.
-          Your journey begins now.
+          The stars have aligned. Your love is calling you.
         </p>
         <button onclick="this.closest('.modal').remove(); document.body.style.overflow='';" 
                 style="background: #D4AF37; color: #0B2A5B; border: none; padding: 0.85rem 2.5rem; border-radius: 50px; font-weight: 700; cursor: pointer;">
-          Begin the Adventure
+          Begin
         </button>
       </div>
     `;

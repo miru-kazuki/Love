@@ -45,6 +45,7 @@ body {
   align-items: center;
   justify-content: space-between;
   backdrop-filter: blur(12px);
+  position: relative;
 }
 
 .nav-logo {
@@ -115,6 +116,29 @@ body {
 .nav-cta:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+}
+
+/* Mobile Hamburger Toggle */
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 2px solid var(--secondary);
+  color: var(--accent);
+  font-size: 1.5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 1001;
+}
+
+.nav-toggle:hover {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: var(--accent);
+  color: #fff;
 }
 
 /* Hero Section with Parallax */
@@ -477,9 +501,40 @@ main {
 @media (max-width: 600px) {
   .nav-links {
     display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    background: linear-gradient(to bottom, #081F3D, #050D1A);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 1.5rem 2rem;
+    gap: 1.25rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    z-index: 999;
+  }
+  
+  .nav-links.active {
+    display: flex;
+  }
+  
+  .nav-links li {
+    width: 100%;
+  }
+  
+  .nav-links a {
+    display: block;
+    padding: 0.75rem 0;
+    font-size: 1.05rem;
+    text-align: center;
+  }
+  
+  .nav-toggle {
+    display: flex;
   }
   
   .hero {
+    background-attachment: scroll;
     min-height: 620px;
   }
   
@@ -490,6 +545,63 @@ main {
   .carousel-indicator {
     font-size: 0.9rem;
     padding: 0.4rem 1.3rem;
+  }
+}
+
+/* Extra small phones */
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0.85rem 1.25rem;
+  }
+  
+  .nav-logo {
+    font-size: 1.5rem;
+  }
+  
+  .hero {
+    min-height: 580px;
+  }
+  
+  .hero h1 {
+    font-size: 2.55rem;
+  }
+  
+  .hero .subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+  }
+  
+  .hero-buttons {
+    gap: 0.75rem;
+  }
+  
+  .btn {
+    padding: 0.85rem 1.6rem;
+    font-size: 0.95rem;
+  }
+  
+  .memory-carousel .memory-entry,
+  .memory-carousel .memory-entry.active {
+    padding: 1.35rem;
+    gap: 1.5rem;
+  }
+  
+  .memory-text h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+  }
+  
+  .memory-text p {
+    font-size: 0.98rem;
+  }
+  
+  .section-header h2 {
+    font-size: 2.2rem;
+  }
+  
+  .carousel-btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.9rem;
   }
 }
 
